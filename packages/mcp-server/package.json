@@ -1,26 +1,41 @@
 {
-  "name": "@figma-bridge/mcp-server",
+  "name": "@bungchoi/figma-bridge",
   "version": "0.1.0",
-  "private": true,
+  "private": false,
+  "description": "Self-hosted, local-only MCP bridge connecting Gemini CLI to Figma Desktop without Dev Mode or tokens.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BungChoi/figma-bridge.git",
+    "directory": "packages/mcp-server"
+  },
   "type": "module",
   "bin": {
     "figma-bridge": "./dist/index.js"
   },
+  "files": [
+    "dist/index.js",
+    "assets/figma-plugin"
+  ],
   "scripts": {
-    "build": "tsc -p tsconfig.json && chmod +x dist/index.js",
+    "build": "node scripts/build.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "node --import tsx --test test/**/*.test.ts"
   },
   "dependencies": {
-    "@figma-bridge/shared": "0.1.0",
     "@modelcontextprotocol/sdk": "^1.12.0",
     "ws": "^8.18.0",
     "zod": "^3.24.0"
   },
   "devDependencies": {
+    "@figma-bridge/shared": "0.1.0",
     "@types/node": "^22.10.0",
     "@types/ws": "^8.5.14",
+    "esbuild": "^0.25.0",
     "tsx": "^4.19.2",
     "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=20.0.0"
   }
 }

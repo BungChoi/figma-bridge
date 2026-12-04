@@ -9,6 +9,7 @@ import type {
   SerializedTokens,
 } from '@figma-bridge/shared';
 import { BridgeError, type BridgeHub } from './bridge-hub.js';
+import { readPackageVersion } from './paths.js';
 
 const READ_ONLY_ANNOTATIONS = {
   readOnlyHint: true,
@@ -42,10 +43,13 @@ function formatToolError(err: unknown): CallToolResult {
   };
 }
 
-export function createBridgeMcpServer(hub: BridgeHub): McpServer {
+export function createBridgeMcpServer(
+  hub: BridgeHub,
+  version = readPackageVersion(),
+): McpServer {
   const server = new McpServer({
     name: 'figma-bridge',
-    version: '0.1.0',
+    version,
   });
 
   server.registerTool(

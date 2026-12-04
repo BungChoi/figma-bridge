@@ -1,5 +1,8 @@
 node_modules/
 dist/
+assets/
+release/
+*.tgz
 *.tsbuildinfo
 .DS_Store
 *.log
