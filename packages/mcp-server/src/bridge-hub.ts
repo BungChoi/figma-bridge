@@ -7,6 +7,7 @@ import {
   type BridgeRequest,
   type BridgeResponse,
 } from '@figma-bridge/shared';
+import { parseStrictPort } from './paths.js';
 
 export class BridgeError extends Error {
   readonly code: string;
@@ -36,8 +37,8 @@ export function resolveBridgePort(envValue = process.env.FIGMA_BRIDGE_PORT): num
   if (!envValue) {
     return DEFAULT_BRIDGE_PORT;
   }
-  const parsed = Number.parseInt(envValue, 10);
-  if (!Number.isInteger(parsed) || parsed < 1 || parsed > 65535) {
+  const parsed = parseStrictPort(envValue);
+  if (parsed === null) {
     throw new BridgeError(
       'INVALID_PORT',
       `Invalid FIGMA_BRIDGE_PORT "${envValue}". Expected an integer between 1 and 65535.`,

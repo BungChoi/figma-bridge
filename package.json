@@ -8,9 +8,10 @@
     "packages/*"
   ],
   "scripts": {
-    "build": "npm run build -w @figma-bridge/shared && npm run build -w @figma-bridge/mcp-server && npm run build -w @figma-bridge/figma-plugin",
-    "typecheck": "npm run build -w @figma-bridge/shared && npm run typecheck -w @figma-bridge/shared && npm run typecheck -w @figma-bridge/mcp-server && npm run typecheck -w @figma-bridge/figma-plugin",
-    "test": "npm run test -w @figma-bridge/mcp-server"
+    "build": "npm run build -w @figma-bridge/shared && npm run build -w @figma-bridge/figma-plugin && npm run build -w @bungchoi/figma-bridge",
+    "typecheck": "npm run build -w @figma-bridge/shared && npm run typecheck -w @figma-bridge/shared && npm run typecheck -w @bungchoi/figma-bridge && npm run typecheck -w @figma-bridge/figma-plugin",
+    "test": "npm run test -w @bungchoi/figma-bridge",
+    "package:release": "node scripts/package-release.mjs"
   },
   "engines": {
     "node": ">=20.0.0"

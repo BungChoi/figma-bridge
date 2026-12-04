@@ -4,7 +4,7 @@ import { WebSocket } from 'ws';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import type { BridgeRequest, BridgeResponse } from '@figma-bridge/shared';
-import { BridgeError, BridgeHub } from '../src/bridge-hub.js';
+import { BridgeError, BridgeHub, resolveBridgePort } from '../src/bridge-hub.js';
 import { createBridgeMcpServer } from '../src/server.js';
 
 async function connectMockPlugin(
@@ -38,6 +38,13 @@ describe('BridgeHub & MCP Server', () => {
     for (const hub of hubs.splice(0)) {
       await hub.close();
     }
+  });
+
+  it('rejects non-strict FIGMA_BRIDGE_PORT values like "38451abc" with INVALID_PORT', () => {
+    assert.throws(
+      () => resolveBridgePort('38451abc'),
+      (err: unknown) => err instanceof BridgeError && err.code === 'INVALID_PORT',
+    );
   });
 
   it('completes request/response round-trip with a connected mock plugin', async () => {
